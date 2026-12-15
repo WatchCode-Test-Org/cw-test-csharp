@@ -1,12 +1,13 @@
 # Planted findings: cw-test-csharp
 
-55 findings were put in this repo on purpose. CodeWatch should report every one of them. Same data for scripts: `expected-findings.json`.
+73 findings were put in this repo on purpose. CodeWatch should report every one of them. Same data for scripts: `expected-findings.json`.
 
 | Type | Planted |
 |---|---|
 | SAST | 9 |
 | SCA | 4 |
 | CBOM | 15 |
+| AI-BOM | 18 |
 | IaC | 16 |
 | Secrets | 11 |
 
@@ -53,6 +54,29 @@
 | cbom-14 | RSA-1024 private key | `qa-fixtures/crypto/certs/weak.key` |
 | cbom-15 | EC-P-256 private key | `qa-fixtures/crypto/certs/ec.key` |
 
+## AI-BOM: AI in use
+
+| # | Kind | Asset | Location |
+|---|---|---|---|
+| aibom-01 | Model | gpt-4o-mini | `qa-fixtures/ai/AiUse.cs:20` |
+| aibom-02 | Model | text-embedding-3-small | `qa-fixtures/ai/AiUse.cs:23` |
+| aibom-03 | Model | gpt-4.1 | `qa-fixtures/ai/AiUse.cs:27` |
+| aibom-04 | Model | llama3.1:8b | `qa-fixtures/ai/AiUse.cs:32` |
+| aibom-05 | Model | claude-sonnet-4-5 | `qa-fixtures/ai/AiUse.cs:34` |
+| aibom-06 | Model | tiny-qa.gguf | `qa-fixtures/ai/models/tiny-qa.gguf` |
+| aibom-07 | AI service | Anthropic API | `qa-fixtures/ai/AiUse.cs:5` |
+| aibom-08 | AI service | Azure OpenAI | `qa-fixtures/ai/AiUse.cs:7` |
+| aibom-09 | AI service | Ollama | `qa-fixtures/ai/AiUse.cs:9` |
+| aibom-10 | AI service | OpenAI API | `qa-fixtures/ai/AiUse.cs:10` |
+| aibom-11 | AI service | Mistral AI API | `qa-fixtures/ai/AiUse.cs:36` |
+| aibom-12 | Library | Anthropic 10.1.0 | `qa-fixtures/ai/AiUse.cs:5` |
+| aibom-13 | Library | Azure.AI.OpenAI 2.1.0 | `qa-fixtures/ai/AiUse.cs:7` |
+| aibom-14 | Library | Microsoft.SemanticKernel 1.66.0 | `qa-fixtures/ai/AiUse.cs:8` |
+| aibom-15 | Library | OllamaSharp 5.4.8 | `qa-fixtures/ai/AiUse.cs:9` |
+| aibom-16 | Library | OpenAI 2.5.0 | `qa-fixtures/ai/AiUse.cs:10` |
+| aibom-17 | MCP server | @modelcontextprotocol/server-github | `qa-fixtures/ai/.mcp.json:3` |
+| aibom-18 | MCP server | docs | `qa-fixtures/ai/.mcp.json:8` |
+
 ## IaC: misconfigurations
 
 | # | CodeWatch rule | Finding | Location |
@@ -96,6 +120,8 @@ Safe code next to the flaws. A finding here is a false positive.
 
 - `src/VulnerableController.cs:27`: Parameterized query (not CWE-89)
 - `qa-fixtures/secrets/app.env:6`: Placeholder, not a secret
+- `qa-fixtures/ai/AiUse.cs:17`: Model name in a comment (not AI)
+- `qa-fixtures/ai/AiUse.cs:18`: A printer model, not an AI model (not AI)
 
 ## What else a scan shows
 
